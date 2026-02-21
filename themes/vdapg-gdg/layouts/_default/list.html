@@ -1,0 +1,22 @@
+{{ define "submenu" }}
+  {{- if .Params.submenu }}
+  <div id="submenu">
+    <ul>
+      {{- range .Params.submenu }}
+      <li><a href="{{ .url | relURL }}" title="{{ .name }}">{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+{{ end }}
+
+{{ define "main" }}
+  <h2>{{ .Title }}</h2>
+  {{ .Content }}
+  {{- range .Pages }}
+  <div class="content-block">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ .Summary }}
+  </div>
+  {{- end }}
+{{ end }}

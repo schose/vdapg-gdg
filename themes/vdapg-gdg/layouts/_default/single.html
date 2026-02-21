@@ -1,0 +1,16 @@
+{{ define "submenu" }}
+  {{- if .Params.submenu }}
+  <div id="submenu">
+    <ul>
+      {{- range .Params.submenu }}
+      <li{{ if eq $.RelPermalink .url }} class="active"{{ end }}><a href="{{ .url | relURL }}" title="{{ .name }}">{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+{{ end }}
+
+{{ define "main" }}
+  <h2>{{ .Title }}</h2>
+  {{ .Content }}
+{{ end }}

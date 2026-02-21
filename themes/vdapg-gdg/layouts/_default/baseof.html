@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ .Site.Title }} - {{ .Title }}</title>
+  <link rel="stylesheet" type="text/css" href="{{ "css/style.css" | relURL }}" />
+</head>
+<body>
+
+<div id="seite">
+  <div id="kopf">
+    <div id="logo">
+      <a href="{{ "/" | relURL }}"><img src="{{ "images/vdapg.png" | relURL }}" alt="VDAPG Logo" /></a>
+    </div>
+    <div id="menu_oben">
+      <ul>
+        {{- $topMenu := .Site.Menus.top }}
+        {{- range $i, $e := $topMenu }}
+        <li><a href="{{ .URL }}" target="_blank">{{ .Name }}</a>{{ if ne (add $i 1) (len $topMenu) }}&nbsp;&#124;&nbsp;{{ end }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    <div id="ueberschrift">
+      <h1>VDAPG</h1>
+      <p>Verband Deutscher Altpfadfindergilden e.V. Gilde Drei Gleichen</p>
+    </div>
+  </div>
+  <div id="menu">
+    <ul>
+      {{- range .Site.Menus.main }}
+      <li{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- block "submenu" . }}{{ end }}
+  <div id="mitte">
+    <div id="inhalt">
+      <div id="inhalt_rechts"><div id="rahmen_rechts">
+        {{ partial "sidebar.html" . }}
+      </div></div>
+      <div id="inhalt_mitte">
+        {{- block "main" . }}{{ end }}
+      </div>
+    </div>
+  </div>
+  <div id="fuss"><p>&copy; Verband Deutscher Altpfadfindergilden e.V. Gilde Drei Gleichen - https://www.vdapg-gdg.de</p></div>
+</div>
+
+<script src="{{ "js/lightbox.js" | relURL }}?v=3"></script>
+</body>
+</html>

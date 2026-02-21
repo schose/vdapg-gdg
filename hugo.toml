@@ -1,0 +1,75 @@
+baseURL = 'https://www.vdapg-gdg.de/'
+languageCode = 'de'
+defaultContentLanguage = 'de'
+title = 'Verband Deutscher Altpfadfindergilden e.V. Gilde Drei Gleichen'
+theme = 'vdapg-gdg'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  description = 'Verband Deutscher Altpfadfindergilden e.V. Gilde Drei Gleichen'
+  subtitle = 'Verband Deutscher Altpfadfindergilden e.V. Gilde Drei Gleichen'
+
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.instagram]
+    disable = true
+  [privacy.x]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.youtube]
+    disable = true
+
+[menus]
+  [[menus.main]]
+    name = 'Aktuelles'
+    pageRef = '/aktuelles'
+    weight = 10
+  [[menus.main]]
+    name = 'Termine'
+    pageRef = '/termine'
+    weight = 20
+  [[menus.main]]
+    name = 'Vorgestellt'
+    pageRef = '/vorgestellt'
+    weight = 30
+  [[menus.main]]
+    name = 'Chronik'
+    pageRef = '/chronik'
+    weight = 40
+  [[menus.main]]
+    name = 'Videos'
+    pageRef = '/videos'
+    weight = 70
+  [[menus.main]]
+    name = 'Satzung'
+    pageRef = '/satzung'
+    weight = 80
+  [[menus.main]]
+    name = 'Mitmachen'
+    pageRef = '/mitmachen'
+    weight = 90
+  [[menus.main]]
+    name = 'Kontakt'
+    pageRef = '/kontakt'
+    weight = 100
+
+  [[menus.top]]
+    name = 'VDAPG'
+    url = 'https://www.vdapg.de'
+    weight = 10
+  [[menus.top]]
+    name = 'ISGF-SZE'
+    url = 'https://www.isgf-sze.org'
+    weight = 20
+  [[menus.top]]
+    name = 'ISGF'
+    url = 'https://www.isgf.org'
+    weight = 30
